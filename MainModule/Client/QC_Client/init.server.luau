@@ -1,0 +1,1 @@
+-- OspryOS Quickchat Client --
