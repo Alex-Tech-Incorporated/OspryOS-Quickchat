@@ -46,6 +46,7 @@ function OspryOS_Quickchat:warn(...)
 	warn("[OspryOS Quickchat]:", ...)
 end
 function OspryOS_Quickchat:debug(...)
+	if not OspryOS_Quickchat.DebugMode then return end
 	warn(`[OspryOS Quickchat Debug]:`, ...)
 end
 
@@ -54,9 +55,11 @@ end
 --// Writes the Loader's Config to the MainModule
 function OspryOS_Quickchat:Overwrite(Config : typeof(OspryOS_Quickchat.Config))
 	for Category, Values in Config do
-		for index, value in Values do
-			const category = Config[Category]
-			category[index] = value
+		if typeof(Values) == "table" then
+			for Index, Value in Values do
+				const category = OspryOS_Quickchat.Config[Category]
+				category[Index] = Value
+			end
 		end
 	end
 end
@@ -81,10 +84,25 @@ function OspryOS_Quickchat:Init(Loader : {any})
 		OspryOS_Quickchat:warn(`Falling back to default config...`)
 		
 	else
+		--// Check for DebugMode
+		const DebugMode_Enabled = Loader.DebugMode ~= false
+		
+		--// Create Client Debug Value
+		if DebugMode_Enabled then
+			local Client_Debug = Instance.new("BoolValue")
+			Client_Debug.Name = "QC_DebugMode"
+			Client_Debug.Value = true
+			Client_Debug.Parent = Shared
+		end
+		
 		--// Set DebugMode
-		OspryOS_Quickchat.DebugMode = Loader.DebugMode
+		OspryOS_Quickchat.DebugMode = DebugMode_Enabled
 		OspryOS_Quickchat:debug(`The Quickchat has been loaded with DebugMode enabled.`)
 	end
+	
+	--// Client
+	local QC_Client = Client.QC_Client
+	QC_Client.Parent = game:GetService("ReplicatedStorage")
 	
 	--// Clone Shared
 	local ClientShared = Shared:Clone()
