@@ -10,7 +10,15 @@
             "OspryOS_Quickchat_Rojo": {
                 "$className": "Folder",
                 "MainModule": {
-                    "$path": "MainModule"
+                    "$path": "MainModule",
+
+                    "Shared": {
+                        "$path": "MainModule/Shared",
+
+                        "Packages": {
+                            "$path": "Packages"
+                        }
+                    }
                 },
 
                 "OspryOS_Quickchat_Loader": {

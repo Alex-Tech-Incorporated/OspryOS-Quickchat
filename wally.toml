@@ -1,0 +1,11 @@
+[package]
+name = "alex-tech-incorporated/ospryos-quickchat"
+version = "2.0.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+TopbarPlus = "1foreverhd/topbarplus@3.5.0"
+Nexus-VR-Core = "thenexusavenger/nexus-vr-core@2.2.2"
+VR-Bottom-Bar = "iitpp-roblox/vr-bottom-bar@1.1.0"
