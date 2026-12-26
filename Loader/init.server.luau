@@ -28,6 +28,7 @@ local OspryQC
 local Loader = {
 	--// Essential
 	Config = require(ConfigModule),
+	Themes = Container.Themes,
 	
 	--// Boot options
 	DebugMode = false, -- Enables various features for debugging

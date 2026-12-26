@@ -1,9 +1,9 @@
 # OspryOS Quickchat
-A simple and lightweight Quickchat System made for Roblox, with Plugin Support and Nexus VR Core compatibility.
+The OspryOS Quickchat is a simple and lightweight quickchat system made for Roblox, with custom arguments and VR compatibility with Nexus VR Core.
 
-> [!CAUTION]
-> **Roblox is intreducing new requirements for QuickChat Systems with the May 2027 deadline.**
-> Due to the old Codebase of the Project, I may completely redo the MainModule and Loader, as `TextChannel:SendAsync()` and a dedicated Phrases Table in a Module schould no longer be used.
+> [!WARNING]
+> Version 2.0 is a massive work in progress, and heavily unfinished!
+> It is recommended to wait for the official release. You may compile the Loader and MainModule yourself using Rojo.
 
 ## Setup
 Please check out our [Setup Guide](https://github.com/Alex-Tech-Incorporated/OspryOS-Quickchat/wiki/Setup) to help you get started with the Quickchat!

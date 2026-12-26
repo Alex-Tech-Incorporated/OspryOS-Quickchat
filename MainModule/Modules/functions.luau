@@ -1,63 +1,32 @@
--- OspryOS Quickchat functions --
-
 --// locals
 --// Services
-local Players = game:GetService("Players")
+local TextService = game:GetService("TextService")
 
-return function(OspryQC)
-	--// locals
-	local Client = OspryQC.Client
-	
+--// OspryQC Framework
+return function (OspryQC)
 	return {
-		Init = function()
-			--// Clone Client
-			local Cloned_Client = OspryQC.Client.OspryQC_Client_V2:Clone()
-			Cloned_Client.Parent = game:GetService("ReplicatedStorage")
-			
-			--// Player Connections
-			Players.PlayerRemoving:Connect(function(Plr : Player)
-				OspryQC:debug(`Player leaving, {Plr.Name}`)
-				
-				--// Delete Client Status
-				OspryQC.Remote.Client_Status[Plr.UserId] = nil
+		--// Filters Text via TextService
+		Filter = function(Text : string, Sender : Player): string?
+			--// Pcall
+			local success, result = pcall(function()
+				return TextService:FilterStringAsync(Text, Sender.UserId, Enum.TextFilterContext.PublicChat)
 			end)
 			
-			OspryQC:debug("functions Initialized.")
+			--// Check result
+			if not success then
+				OspryQC:warn(`Failed to filter Message from {Sender.Name}!`)
+				OspryQC:warn(result)
+				return nil
+			end
+			
+			--// Export
+			local FilterResult = result:GetNonChatStringForBroadcastAsync()
+			return FilterResult
 		end,
 		
-		--// Checks the _G API of a supported Admin System to see if the Player is muted
-		IsMuted = function(Plr : Player)
-			--// Check if Adonis Compatability is enabled
-			if OspryQC.Config.Adonis_Compat then
-				OspryQC:debug("Running Check via _G.Adonis...")
-				
-				--// locals
-				local AdonisAPI = _G.Adonis
-				
-				--// Check for _G API
-				if not AdonisAPI then
-					OspryQC:warn(`Adonis _G API is not availible.`)
-					return false
-				end
-				
-				--// Check if Playedr is Muted
-				local success, result = pcall(function()
-					return AdonisAPI.IsMuted(Plr)
-				end)
-				
-				--// Check response
-				if success then
-					return result
-					
-				else
-					--// Log
-					OspryQC:warn(`Failed to reach _G.Adonis!`)
-					OspryQC:warn(result)
-					
-					--// Return false if all other Checks did not return anything
-					return false
-				end
-			end
+		--// Initializes functions
+		Init = function()
+			
 		end,
 	}
 end
